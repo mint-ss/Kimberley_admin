@@ -1,0 +1,2026 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kimberley Travel & Tour | Hotels</title>
+    <link rel="icon" type="image/png" href="img/kimberley.jpg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* Light Theme Variables */
+            --primary-color: #00b894;
+            --primary-dark: #009e80;
+            --primary-light: #00d9b3;
+            --bg-light: #f5f5f5;
+            --bg-dark: #121212;
+            --card-light: #ffffff;
+            --card-dark: #1e1e1e;
+            --text-light: #333333;
+            --text-dark: #e0e0e0;
+            --border-light: #eeeeee;
+            --border-dark: #333333;
+            --accent-light: #ff6600;
+            --accent-dark: #ff9966;
+            --shadow-light: rgba(0,0,0,0.1);
+            --shadow-dark: rgba(0,0,0,0.3);
+            --footer-bg-light: #f8f9fa;
+            --footer-bg-dark: #1c1c1c;
+        }
+
+        /* Dark Mode Variables */
+        body.dark-mode {
+            --primary-color: #00d9b3;
+            --primary-dark: #00b894;
+            --primary-light: #00f9c4;
+            --bg-light: #121212;
+            --bg-dark: #0a0a0a;
+            --card-light: #1e1e1e;
+            --card-dark: #2a2a2a;
+            --text-light: #e0e0e0;
+            --text-dark: #ffffff;
+            --border-light: #333333;
+            --border-dark: #444444;
+            --shadow-light: rgba(0,0,0,0.3);
+            --shadow-dark: rgba(0,0,0,0.5);
+            --footer-bg-light: #1c1c1c;
+            --footer-bg-dark: #0a0a0a;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-light);
+            background: var(--bg-light);
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Container */
+        .container {
+            display: flex;
+            margin-top: 70px;
+        }
+
+        /* Header Styles */
+        .main-header {
+            width: 100%;
+            height: 70px;
+            background: var(--card-light);
+            border-bottom: 1px solid var(--border-light);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            height: 100%;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-right: 30px;
+        }
+
+        .logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .website-name {
+            font-size: 22px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--border-light);
+            border-radius: 25px;
+            overflow: hidden;
+            margin-left: 20px;
+            flex-grow: 1;
+            max-width: 400px;
+        }
+
+        .search-bar input {
+            border: none;
+            padding: 12px 20px;
+            width: 100%;
+            outline: none;
+            background: var(--card-light);
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        .search-bar button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .search-bar button:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .header-nav {
+            display: flex;
+            align-items: center;
+            margin-left: auto;
+            gap: 10px;
+        }
+
+        .header-nav a {
+            text-decoration: none;
+            color: var(--text-light);
+            padding: 8px 12px;
+            font-size: 14px;
+            transition: color 0.2s;
+            white-space: nowrap;
+        }
+
+        .header-nav a:hover {
+            color: var(--primary-color);
+        }
+
+        .header-nav span {
+            color: #ccc;
+            font-size: 14px;
+        }
+
+        .dropdown-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            min-width: 250px;
+            background: var(--card-light);
+            border: 1px solid var(--border-light);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            z-index: 100;
+            padding: 10px 0;
+            border-radius: 8px;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 10px 20px;
+            color: var(--text-light);
+        }
+
+        .dropdown-menu a:hover {
+            background: var(--bg-light);
+            color: var(--primary-color);
+        }
+
+        .icon-link {
+            padding: 8px;
+            font-size: 18px;
+        }
+
+        /* Theme Toggle */
+        
+        /* Language Toggle */
+        .language-toggle-container {
+            position: relative;
+            display: inline-block;
+            margin-right: 15px;
+        }
+
+        .language-toggle-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .language-toggle-btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .language-toggle-btn i {
+            font-size: 16px;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 60px;
+            background: var(--card-light);
+            box-shadow: 2px 0 5px rgba(0,0,0,0.05);
+            border-right: 1px solid var(--border-light);
+            transition: width 0.3s ease;
+            overflow-x: hidden;
+            position: fixed;
+            top: 0px;
+            left: 0;
+            height: 100%;
+            z-index: 999;
+        }
+
+        .sidebar.expanded {
+            width: 250px;
+        }
+
+        .sidebar-toggle {
+            background: none;
+            border: none;
+            width: 100%;
+            height: 50px;
+            font-size: 22px;
+            cursor: pointer;
+            display: flex;
+            justify-content: left;
+            align-items: center;
+            padding-left: 15px;
+            margin-bottom: 8px;
+            margin-top: 8px;
+            color: var(--text-light);
+        }
+
+        .sidebar-toggle:hover {
+            color: var(--primary-color);
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar li.menu-item {
+            position: relative;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar li.menu-item.active {
+            border-left-color: var(--primary-color);
+            background: rgba(0, 184, 148, 0.1);
+        }
+
+        .sidebar li.menu-item a {
+            display: flex;
+            align-items: center;
+            padding: 15px 10px;
+            text-decoration: none;
+            color: var(--text-light);
+            transition: background-color 0.2s, color 0.2s;
+            gap: 10px;
+        }
+
+        .sidebar li.menu-item a:hover {
+            background: var(--bg-light);
+            color: var(--primary-color);
+        }
+
+        .sidebar i {
+            font-size: 20px;
+            width: 40px;
+            text-align: center;
+        }
+
+        .sidebar .text {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            font-size: 15px;
+            white-space: nowrap;
+        }
+
+        .sidebar.expanded .text {
+            opacity: 1;
+        }
+
+        .sub-menu {
+            display: none;
+            background: var(--bg-light);
+            padding-left: 15px;
+        }
+
+        .sidebar.expanded li.menu-item.active .sub-menu,
+        .sidebar:hover li.menu-item.active .sub-menu {
+            display: block;
+        }
+
+        .sub-menu li a {
+            padding: 8px 15px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* .hover-description {
+            display: none;
+            position: absolute;
+            top: 50%;
+            left: 60px;
+            transform: translateY(-50%);
+            background: var(--card-light);
+            color: var(--text-light);
+            padding: 8px 15px;
+            border-radius: 6px;
+            font-size: 13px;
+            white-space: nowrap;
+            pointer-events: none;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-light);
+            z-index: 1000;
+        } */
+
+        .sidebar li.menu-item:hover  {
+            display: block;
+        }
+
+        .sidebar.expanded li.menu-item:hover  {
+            display: none;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 60px;
+            flex-grow: 1;
+            transition: margin-left 0.3s ease;
+            min-height: calc(100vh - 70px);
+            background: var(--bg-light);
+        }
+
+        .sidebar.expanded ~ .main-content {
+            margin-left: 250px;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            width: 100%;
+            height: 400px;
+            background: url('IMGbk.jpg') center/cover no-repeat;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-title {
+            color: white;
+            font-size: 3em;
+            font-weight: bold;
+            position: absolute;
+            top: 50px;
+            left: 10%;
+            text-shadow: 0 2px 4px rgba(0,0,0,.5);
+        }
+
+        .hero-title span {
+            color: #22bcb0;
+        }
+
+        .search-container {
+            display: flex;
+            background: var(--card-light);
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,.2);
+            width: 80%;
+            max-width: 1000px;
+            align-items: center;
+            transition: background .3s, box-shadow .3s;
+        }
+
+        .search-field {
+            padding: 5px 15px;
+            border-right: 1px solid var(--border-light);
+            color: #555;
+            font-size: .9em;
+            white-space: nowrap;
+            transition: color .3s, border-right .3s;
+        }
+
+        .search-button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-left: 10px;
+            transition: background .3s;
+        }
+
+        .search-button:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Guarantee Section */
+        .guarantee-section {
+            max-width: 1200px;
+            margin: -50px auto 20px auto;
+            background: var(--card-light);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,.1);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 10;
+            position: relative;
+            transition: background .3s, box-shadow .3s;
+        }
+
+        .guarantee-item {
+            text-align: center;
+            flex: 1;
+            padding: 0 15px;
+            border-right: 1px solid var(--border-light);
+            transition: border-right .3s;
+        }
+
+        .guarantee-item:last-child {
+            border-right: none;
+        }
+
+        .guarantee-icon {
+            color: var(--primary-color);
+            font-size: 1.5em;
+            margin-bottom: 5px;
+        }
+
+        .guarantee-title {
+            font-weight: bold;
+            margin: 5px 0;
+            color: var(--text-light);
+        }
+
+        .guarantee-desc {
+            font-size: .8em;
+            color: #777;
+            display: block;
+            transition: color .3s;
+        }
+
+        /* Recommendations Section */
+        .recommendations-section {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background: var(--card-light);
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,.05);
+            transition: background .3s, box-shadow .3s;
+        }
+
+        .section-title {
+            font-size: 1.5em;
+            margin: 0 0 20px 0;
+            color: var(--text-light);
+        }
+
+        .city-tabs {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-light);
+            transition: border-bottom .3s;
+        }
+
+        .city-tab {
+            padding: 8px 0;
+            cursor: pointer;
+            color: #666;
+            font-weight: 500;
+            transition: color .3s;
+        }
+
+        .city-tab.active {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+            font-weight: bold;
+        }
+
+        .hotel-list-carousel {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            padding-bottom: 15px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .hotel-card-rec {
+            min-width: 250px;
+            max-width: 250px;
+            background: var(--card-light);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,.05);
+            transition: background .3s, border .3s, box-shadow .3s;
+        }
+
+        .hotel-card-rec.hidden {
+            display: none;
+        }
+
+        .hotel-image {
+            width: 100%;
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .hotel-rating {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background: rgba(0,0,0,.6);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: .9em;
+        }
+
+        .rating-score {
+            font-weight: bold;
+            margin-right: 5px;
+        }
+
+        .rating-count {
+            font-size: .8em;
+        }
+
+        .hotel-info {
+            padding: 10px 15px;
+        }
+
+        .hotel-name {
+            font-size: 1.1em;
+            margin: 0 0 5px 0;
+            color: var(--text-light);
+        }
+
+        .hotel-location {
+            font-size: .8em;
+            color: #777;
+            margin-bottom: 10px;
+            min-height: 30px;
+            transition: color .3s;
+        }
+
+        .price-indicator {
+            font-weight: bold;
+            color: #999;
+            font-size: .9em;
+            padding: 8px 10px;
+            text-align: center;
+            border: 1px solid var(--border-light);
+            border-radius: 4px;
+            background: var(--card-light);
+            transition: background .3s, border .3s, color .3s;
+           
+        }
+
+        /* Bottom Links Section */
+        .links-section {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background: var(--card-light);
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,.05);
+            border-bottom: none;
+            padding-bottom: 0;
+            transition: background .3s, box-shadow .3s;
+        }
+
+        .links-banner {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            display: block;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        .link-group {
+            font-size: .8em;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 10px;
+            padding: 5px 0;
+            border-bottom: 1px dotted var(--border-light);
+            transition: color .3s, border-bottom .3s;
+        }
+
+        .link-group:last-child {
+            border-bottom: none;
+        }
+
+        .link-title {
+            color: inherit;
+            margin-right: 10px;
+        }
+
+        /* Floating Buttons */
+        .floating-buttons {
+            position: fixed;
+            bottom: 20px;
+            right: 80px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 100;
+        }
+
+        .float-btn {
+            width: 45px;
+            height: 45px;
+            border: none;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: white;
+            font-size: 1.2em;
+            box-shadow: 0 4px 8px rgba(0,0,0,.3);
+            cursor: pointer;
+            transition: background .3s;
+        }
+
+        .float-btn.help-btn {
+            background: #009e80
+        }
+
+        .float-btn.hidden {
+            display: none;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--footer-bg-light);
+            padding: 30px 0;
+            font-family: Arial, sans-serif;
+            color: #666;
+            font-size: .85em;
+            border-top: 1px solid #ddd;
+            transition: background .3s, border-top .3s, color .3s;
+        }
+
+        .footer-top {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px 30px 20px;
+            border-bottom: 1px solid var(--border-light);
+            transition: border-bottom .3s;
+        }
+
+        .footer-column {
+            flex: 1 1 23%;
+            min-width: 250px;
+            max-width: 300px;
+        }
+
+        .footer-column:last-child {
+            min-width: 250px;
+            max-width: none;
+        }
+
+        .footer-title {
+            font-size: 1em;
+            color: #333;
+            font-weight: bold;
+            margin: 0 0 15px 0;
+            transition: color .3s;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 8px;
+            text-align: left;
+        }
+
+        .footer-links a {
+            color: #666;
+            text-decoration: none;
+            display: block;
+            transition: color .3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .footer-contact p {
+            line-height: 1.4;
+            margin: 0;
+            white-space: normal;
+            overflow-wrap: break-word;
+            text-align: left;
+        }
+
+        .footer-middle {
+            max-width: 1200px;
+            margin: 20px auto 0;
+            padding: 0 20px;
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        .footer-middle p {
+            margin: 5px 0;
+            font-size: .75em;
+        }
+
+        .footer-license {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 15px auto 0;
+            padding: 10px 20px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .footer-logo {
+            height: 25px;
+            width: auto;
+            opacity: .7;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 1200px) {
+            .hero-title {
+                font-size: 2.5em;
+            }
+            
+            .search-container {
+                width: 90%;
+            }
+            
+            .guarantee-section {
+                width: 95%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-wrap: wrap;
+                height: auto;
+                padding: 10px;
+            }
+            
+            .logo-section {
+                margin-right: auto;
+            }
+            
+            .search-bar {
+                order: 3;
+                width: 100%;
+                max-width: none;
+                margin: 10px 0 0 0;
+            }
+            
+            .header-nav {
+                order: 2;
+                margin-left: 0;
+                flex-wrap: wrap;
+            }
+            
+            .language-toggle-btn {
+                padding: 5px 8px;
+                font-size: 12px;
+            }
+            
+            .language-toggle-btn .lang-text {
+                display: none;
+            }
+            
+            .theme-toggle {
+                width: 40px;
+                height: 20px;
+            }
+            
+            .theme-switch-label {
+                width: 40px;
+                height: 20px;
+            }
+            
+            .theme-switch-inner {
+                width: 16px;
+                height: 16px;
+                top: 2px;
+                left: 2px;
+            }
+            
+            .theme-switch-checkbox:checked + .theme-switch-label .theme-switch-inner {
+                transform: translateX(20px);
+            }
+            
+            .theme-switch-label:before,
+            .theme-switch-label:after {
+                font-size: 10px;
+            }
+            
+            .hero-section {
+                height: 300px;
+            }
+            
+            .hero-title {
+                font-size: 2em;
+                top: 30px;
+            }
+            
+            .search-container {
+                width: 95%;
+                flex-wrap: wrap;
+            }
+            
+            .search-field {
+                border-right: none;
+                border-bottom: 1px solid var(--border-light);
+                padding: 10px;
+                width: 100%;
+            }
+            
+            .search-button {
+                margin: 10px auto 0;
+                width: 100%;
+            }
+            
+            .guarantee-section {
+                flex-direction: column;
+                gap: 20px;
+                margin-top: -30px;
+                padding: 15px;
+            }
+            
+            .guarantee-item {
+                border-right: none;
+                border-bottom: 1px solid var(--border-light);
+                padding-bottom: 20px;
+            }
+            
+            .guarantee-item:last-child {
+                border-bottom: none;
+                padding-bottom: 0;
+            }
+            
+            .city-tabs {
+                overflow-x: auto;
+                gap: 15px;
+                padding-bottom: 10px;
+            }
+            
+            .footer-top {
+                flex-direction: column;
+            }
+            
+            .footer-column {
+                min-width: 100%;
+                max-width: 100%;
+                margin-bottom: 20px;
+            }
+            
+            .floating-buttons {
+                right: 20px;
+                bottom: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .website-name {
+                font-size: 18px;
+            }
+            
+            .logo {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .hero-title {
+                font-size: 1.8em;
+            }
+            
+            .hotel-card-rec {
+                min-width: 220px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar collapsed" id="sidebar">
+
+        <!-- Hamburger inside sidebar -->
+        <button class="sidebar-toggle" id="sidebarToggle">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <nav>
+            <ul>
+                <li class="menu-item active" data-menu="hotel">
+                    <a href="#">
+                        <i class="fa-solid fa-hotel"></i>
+                        <span class="text">Hotel</span>
+                    </a>
+                    <ul class="sub-menu">
+                        <li><a href="Domestichotel.html">Domestic hotels</a></li>
+                        <li><a href="Overseashote.html">Overseas Hotels</a></li>
+                    </ul>
+                    <div class="hover-description">Hotel</div>
+                </li>
+
+                <li class="menu-item " data-menu="flight">
+                    <a href="#">
+                        <i class="fa-solid fa-plane"></i>
+                        <span class="text">Airfare</span>
+                    </a>
+                    <ul class="sub-menu">
+                        <li><a href="domesticAirfare.html">Domestic/International,Hong Kong,Macao
+                            andTaiwan</a></li>
+                        <li><a href="mapAirfare.html">Discounted airfares</a></li>
+                        <li><a href="flightStatusAirfare.html" >Flight status</a></li>
+                        <li><a href="Check-in-and-seat-selection.html">Check-in and seat selection</a></li>
+                            <li><a href="refund&rescheduling.html">Refund and rescheduling</a></li>
+                            <li><a href="Reimbursementvouchers.html">Reimbursement vouchers</a></li>
+                        <li><a href="guideAirfare.html" >Airport Guide</a></li>
+                        <li><a href="customizedAirfare.html">Customized charter flights</a></li>
+                    </ul>
+                    <div class="hover-description">Hotel</div>
+                </li>
+
+                <li class="menu-item" data-menu="train">
+                    <a href="#">
+                        <i class="fa-solid fa-train"></i>
+                        <span class="text">Train tickets</span>
+                    </a>
+                    <ul class="sub-menu">
+                        <li><a href="#">Domestic train tickets</a></li>
+                        <li><a href="#">International/Hong Kong,Macao and Taiwan</a></li>
+                    </ul>
+                    <div class="hover-description">Train tickets</div>
+                </li>
+
+                <li class="menu-item" data-menu="travels">
+                    <a href="#">
+                        <i class="fa-solid fa-flag"></i>
+                        <span class="text">Travel</span>
+                    </a>
+                    <ul class="sub-menu">
+                        <li><a href="1.Travel-page.html">Tourism Homepage</a></li>
+                        <li><a href="2.Travelling-with-group.html">Group tour</a></li>
+                        <li><a href="3.Private-group.html">Private tour</a></li>
+                        <li><a href="4.Free-walking.html">Independent travel</a></li>
+                        <li><a href="5.Cruise-line.html">Cruise ship</a></li>
+                        <li><a href="6.Day-trip.html">Day trip</a></li>
+                        <li><a href="7.Customized-tourism.html">Customized travel</a></li>
+                        <li><a href="8.Surrounding.html">Local tours</a></li>
+                        <li><a href="9.Heigh-end-tour.html">High-end travel</a></li>
+                        <li><a href="10.Theme-tour.html">Theme Tour</a></li>
+                        <li><a href="11.Study-tour.html">Study Abroad</a></li>
+                        <li><a href="12.Visa.html">Visa</a></li>
+                        <li><a href="13.insures.html">Insurance</a></li>
+                        <li><a href="14.Bussiness-club-award.html">Coporate MICE</a></li>
+                        <li><a href="15.Destination.html">Destination</a></li>
+                    </ul>
+                    <div class="hover-description">Travel</div>
+                </li>
+
+                <li class="menu-item" data-menu="tickets">
+                    <a href="#">
+                        <i class="fa-solid fa-ticket"></i>
+                        <span class="text">Tickets & Events</span>
+                    </a>
+                    <ul class="sub-menu">
+                        <li><a href="#">Sub-menu Item X</a></li>
+                        <li><a href="#">Sub-menu Item Y</a></li>
+                    </ul>
+                    <div class="hover-description">Tickets & Events</div>
+                </li>
+
+                <li class="menu-item" data-menu="Bus&Boat">
+                    <a href="#">
+                        <i class="fa-solid fa-bus"></i>
+                        <span class="text">Bus and boat tickets</span>
+                    </a>
+                    <ul class="sub-menu">
+                        <li><a href="busTicket.html">Bus ticket</a></li>
+                        <li><a href="boatTicket.html">Boat ticket</a></li>
+                    </ul>
+                    <div class="hover-description">Bus and boat tickets</div>
+                </li>
+
+                <li class="menu-item " data-menu="Car">
+                    <a href="#">
+                        <i class="fa-solid fa-car"></i>
+                        <span class="text">Car</span>
+                    </a>
+                    <ul class="sub-menu">
+                        <li><a href="domesticCarRental.html">Domestic car rental</a></li>
+                        <li><a href="overseaCaarRental.html">Overseas car rental</a></li>
+                        <li><a href="airportpickup.html" >Airport pick-up and drop-off station</a></li>
+                        <li><a href="dailyCarRental.html">Daily car rental</a></li>
+                    </ul>
+                    <div class="hover-description">Car</div>
+                </li>
+
+
+            </ul>
+        </nav>
+    </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="main-header">
+                <div class="header-content">
+                    <div class="logo-section">
+                        <img class="logo" src="img/kimberley.jpg" alt="Kimberley Logo">
+                        <span class="website-name" id="website-name">Kimberley</span>
+                    </div>
+
+                    <div class="search-bar">
+                        <input type="text" id="search-input" placeholder="Search for anything related to travel">
+                        <button type="button"><i class="fa-solid fa-magnifying-glass"></i></button>
+                    </div>
+
+                    <nav class="header-nav">
+                        <a href="#" id="nav-login">Log in</a><span>|</span>
+                        <a href="#" id="nav-register">Register</a><span>|</span>
+
+                        <div class="dropdown-container" id="myOrdersDropdown">
+                            <a href="#" class="dropdown-toggle" id="nav-myorders">My Orders <i class="fa-solid fa-caret-down"></i></a>
+                            <div class="dropdown-menu order-dropdown-menu">
+                                <a href="#" id="order-flight"><i class="fa-solid fa-plane"></i> Flight tickets and related orders</a>
+                                <a href="#" id="order-hotel"><i class="fa-solid fa-hotel"></i> Hotel bookings</a>
+                                <a href="#" id="order-travel"><i class="fa-solid fa-map-location-dot"></i> Travel orders</a>
+                                <a href="#" id="order-train"><i class="fa-solid fa-train"></i> Train ticket orders</a>
+                                <a href="#" id="order-all"><i class="fa-solid fa-list-ul"></i> All orders</a>
+                                <hr>
+                                <a href="#" id="order-phone"><i class="fa-solid fa-mobile-screen-button"></i> Check orders via phone</a>
+                            </div>
+                        </div>
+
+                        <span>|</span>
+
+                        <div class="dropdown-container" id="contactCustomerServiceDropdown">
+                            <a href="#" class="dropdown-toggle" id="nav-contact">Contact customer service <i class="fa-solid fa-caret-down"></i></a>
+                            <div class="dropdown-menu contact-dropdown-menu">
+                                <a href="#" class="customer-center" id="contact-center">Visit Customer Center ></a>
+                                <hr>
+                                <p id="contact-domestic">Domestic: 95010 / 400-830-6666</p>
+                                <p id="contact-hk">HK: +852-3008-3295</p>
+                                <p id="contact-macao">Macao: +86-21 3406-4888</p>
+                                <p id="contact-taiwan">Taiwan: +86-21 3406-4888</p>
+                                <p id="contact-other">Other regions: +86-21 3406-4888</p>
+                            </div>
+                        </div>
+
+                        <a href="#" class="icon-link"><i class="fa-solid fa-phone"></i></a>
+                        <a href="#" class="icon-link"><i class="fa-solid fa-heart"></i></a>
+                        
+                        <div class="language-toggle-container">
+                            <button class="language-toggle-btn" id="language-toggle-btn">
+                                <span class="lang-text" style="color: rgb(255, 255, 255);" id="lang-text">EN</span>
+                                <i class="fa-solid fa-globe"></i>
+                            </button>
+                        </div>
+
+                        <div class="theme-toggle" id="themeToggle">
+                            <input type="checkbox" id="theme-switch" class="theme-switch-checkbox">
+                            <label for="theme-switch" class="theme-switch-label">
+                                <span class="theme-switch-inner"></span>
+                                <span class="theme-switch-slider"></span>
+                            </label>
+                        </div>
+                    </nav>
+                </div>
+            </header>
+
+            <!-- HERO SECTION -->
+            <section class="hero-section">
+                <div class="hero-overlay">
+                    <div class="hero-title" id="hero-title">hotel<span>.</span></div>
+                    
+                    <div class="search-container">
+                        <div class="search-field" id="search-destination">
+                            <i class="fas fa-map-marker-alt"></i> <span id="search-destination-text">destination</span>
+                        </div>
+                        <div class="search-field" id="search-date">
+                            <span id="search-date-text">November 6 (Thursday) - November 7 (Friday)</span>
+                        </div>
+                        <div class="search-field" id="search-nights">
+                            <span id="search-nights-text">1 night</span>
+                        </div>
+                        <div class="search-field" id="search-guests">
+                            <span id="search-guests-text">1 room, 2 adults, 0 children</span>
+                        </div>
+                        <div class="search-field" id="search-keywords">
+                            <span id="search-keywords-text">Location/Brand/Hot...</span>
+                        </div>
+                        <button class="search-button" id="search-button">
+                            <i class="fas fa-search"></i> <span id="search-button-text">search</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- GUARANTEE SECTION -->
+            <section class="guarantee-section">
+                <div class="guarantee-item">
+                    <i class="fas fa-shield-alt guarantee-icon"></i>
+                    <p class="guarantee-title" id="guarantee1-title">Stay guarantee</p>
+                    <span class="guarantee-desc" id="guarantee1-desc">Guaranteed compensation for those without a home</span>
+                </div>
+                <div class="guarantee-item">
+                    <i class="fas fa-headset guarantee-icon"></i>
+                    <p class="guarantee-title" id="guarantee2-title">Professional customer service</p>
+                    <span class="guarantee-desc" id="guarantee2-desc">Customer service is available 24/7</span>
+                </div>
+                <div class="guarantee-item">
+                    <i class="fas fa-bell guarantee-icon"></i>
+                    <p class="guarantee-title" id="guarantee3-title">Emergency support</p>
+                    <span class="guarantee-desc" id="guarantee3-desc">Emergency Assistance</span>
+                </div>
+            </section>
+
+            <!-- RECOMMENDATIONS SECTION -->
+            <section class="recommendations-section">
+                <h2 class="section-title" id="recommendations-title">Hotel Recommendations</h2>
+                <div class="city-tabs">
+                    <span class="city-tab active" data-city="Singapore" id="city-singapore">Singapore</span>
+                    <span class="city-tab" data-city="Phuket" id="city-phuket">Phuket</span>
+                    <span class="city-tab" data-city="Tokyo" id="city-tokyo">Tokyo</span>
+                    <span class="city-tab" data-city="Bangkok" id="city-bangkok">Bangkok</span>
+                    <span class="city-tab" data-city="Osaka" id="city-osaka">Osaka</span>
+                </div>
+                <div class="hotel-list-carousel">
+                    <!-- Singapore Hotels -->
+                    <div class="hotel-card-rec" data-city="Singapore">
+                        <div class="hotel-image" style="background:url('IMG.jpg') center/cover no-repeat;">
+                            <div class="hotel-rating">
+                                <span class="rating-score">4.5</span>
+                                <span class="rating-count">322 reviews</span>
+                            </div>
+                        </div>
+                        <div class="hotel-info">
+                            <h3 class="hotel-name" id="hotel1-name">Singapore Edition Hotel ⭐⭐⭐⭐⭐</h3>
+                            <p class="hotel-location" id="hotel1-location">Near Elon, Orchard, and Orchard Road area</p>
+                            <div class="price-indicator" id="hotel1-price" style="margin-top:60px;">No price available</div>
+                        </div>
+                    </div>
+                    
+                    <div class="hotel-card-rec" data-city="Singapore">
+                        <div class="hotel-image" style="background:url('IMG.jpg') center/cover no-repeat;">
+                            <div class="hotel-rating">
+                                <span class="rating-score">4.5</span>
+                                <span class="rating-count">477 reviews</span>
+                            </div>
+                        </div>
+                        <div class="hotel-info">
+                            <h3 class="hotel-name" id="hotel2-name">Holiday Inn Express Singapore Orchard Road ⭐⭐⭐⭐⭐</h3>
+                            <p class="hotel-location" id="hotel2-location">Near BOSS (Takashimaya Department Store) - Orchard Road area</p>
+                            <div class="price-indicator" id="hotel2-price">No price available</div>
+                        </div>
+                    </div>
+                    
+                    <div class="hotel-card-rec" data-city="Singapore">
+                        <div class="hotel-image" style="background:url('IMG.jpg') center/cover no-repeat;">
+                            <div class="hotel-rating">
+                                <span class="rating-score">4.5</span>
+                                <span class="rating-count">281 reviews</span>
+                            </div>
+                        </div>
+                        <div class="hotel-info">
+                            <h3 class="hotel-name" id="hotel3-name">Singapore St. Dande Hotel ⭐⭐⭐⭐⭐</h3>
+                            <p class="hotel-location" id="hotel3-location">Near Orchard MRT station, Orchard Road area</p>
+                            <div class="price-indicator" id="hotel3-price" style="margin-top:60px;">No price available</div>
+                        </div>
+                    </div>
+                    
+                    <div class="hotel-card-rec" data-city="Singapore">
+                        <div class="hotel-image" style="background:url('IMG.jpg') center/cover no-repeat;">
+                            <div class="hotel-rating">
+                                <span class="rating-score">4.1</span>
+                                <span class="rating-count">486 reviews</span>
+                            </div>
+                        </div>
+                        <div class="hotel-info">
+                            <h3 class="hotel-name" id="hotel4-name">A Hotel Chinatown, Newly Renovated ⭐⭐⭐⭐</h3>
+                            <p class="hotel-location" id="hotel4-location">Near Clarke Quay/Chinatown area</p>
+                            <div class="price-indicator" id="hotel4-price" style="margin-top:70px;">No price available</div>
+                        </div>
+                    </div>
+                    
+                    <div class="hotel-card-rec" data-city="Singapore">
+                        <div class="hotel-image" style="background:url('IMG.jpg') center/cover no-repeat;">
+                            <div class="hotel-rating">
+                                <span class="rating-score">4.1</span>
+                                <span class="rating-count">486 reviews</span>
+                            </div>
+                        </div>
+                        <div class="hotel-info">
+                            <h3 class="hotel-name" id="hotel5-name">B Hotel Marina Bay ⭐⭐⭐⭐</h3>
+                            <p class="hotel-location" id="hotel5-location">Near Marina Bay Sands, Singapore Flyer</p>
+                            <div class="price-indicator" id="hotel5-price" style="margin-top:60px;">No price available</div>
+                        </div>
+                    </div>
+
+                    <!-- Phuket Hotels -->
+                    <div class="hotel-card-rec hidden" data-city="Phuket">
+                        <div class="hotel-image" style="background:url('phuket1.jpg') center/cover no-repeat;">
+                            <div class="hotel-rating">
+                                <span class="rating-score">4.8</span>
+                                <span class="rating-count">120 reviews</span>
+                            </div>
+                        </div>
+                        <div class="hotel-info">
+                            <h3 class="hotel-name" id="hotel6-name">Patong Beach Resort 🌴</h3>
+                            <p class="hotel-location" id="hotel6-location">Near Patong Beach, Karon Area</p>
+                            <div class="price-indicator" id="hotel6-price">Check Price</div>
+                        </div>
+                    </div>
+
+                    <!-- Tokyo Hotels -->
+                    <div class="hotel-card-rec hidden" data-city="Tokyo">
+                        <div class="hotel-image" style="background:url('tokyo1.jpg') center/cover no-repeat;">
+                            <div class="hotel-rating">
+                                <span class="rating-score">4.6</span>
+                                <span class="rating-count">550 reviews</span>
+                            </div>
+                        </div>
+                        <div class="hotel-info">
+                            <h3 class="hotel-name" id="hotel7-name">Shinjuku Grand Tower 🗼</h3>
+                            <p class="hotel-location" id="hotel7-location">Near Shinjuku Station, Tokyo City Center</p>
+                            <div class="price-indicator" id="hotel7-price">Check Price</div>
+                        </div>
+                    </div>
+
+                    <!-- Bangkok Hotels -->
+                    <div class="hotel-card-rec hidden" data-city="Bangkok">
+                        <div class="hotel-image" style="background:url('bkk1.jpg') center/cover no-repeat;">
+                            <div class="hotel-rating">
+                                <span class="rating-score">4.6</span>
+                                <span class="rating-count">700 reviews</span>
+                            </div>
+                        </div>
+                        <div class="hotel-info">
+                            <h3 class="hotel-name" id="hotel8-name">The Peninsula Bangkok 🇹🇭</h3>
+                            <p class="hotel-location" id="hotel8-location">Riverside, near ICONSIAM</p>
+                            <div class="price-indicator" id="hotel8-price">Check Price</div>
+                        </div>
+                    </div>
+
+                    <!-- Osaka Hotels -->
+                    <div class="hotel-card-rec hidden" data-city="Osaka">
+                        <div class="hotel-image" style="background:url('osaka1.jpg') center/cover no-repeat;">
+                            <div class="hotel-rating">
+                                <span class="rating-score">4.5</span>
+                                <span class="rating-count">480 reviews</span>
+                            </div>
+                        </div>
+                        <div class="hotel-info">
+                            <h3 class="hotel-name" id="hotel9-name">Swissotel Nankai Osaka 🏯</h3>
+                            <p class="hotel-location" id="hotel9-location">Above Nankai Railway Station</p>
+                            <div class="price-indicator" id="hotel9-price">Check Price</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BOTTOM LINKS SECTION -->
+            <section class="links-section">
+                <div>
+                    <img src=".jpg" alt="Hotel Joining Banner" class="links-banner">
+                </div>
+                <div>
+                    <p class="link-group" id="link-group1">
+                        <strong class="link-title">Top Countries/Regions:</strong> 
+                        Thailand... Korea H... Japan H... Hotels in... America... Vietnam... Australia... France h... Maldives... Italy hotels
+                    </p>
+                    <p class="link-group" id="link-group2">
+                        <strong class="link-title">Hot cities:</strong> 
+                        Dubai H... Singapor... Phuket... Bali Hotels... Las Veg... Boracay... Kuala Lu... Seoul H... Chiang... Paris hot... London... New Yor...
+                    </p>
+                    <p class="link-group" id="link-group3">
+                        <strong class="link-title">Category: Popular brands:</strong> 
+                        Hilton H... Sheraton... Super 8... InterCon... Marriott... Kempinski... Ramada... The Wes... Hyatt Re... Sofitel H... Waldorf...
+                    </p>
+                </div>
+            </section>
+
+            <!-- FLOATING BUTTONS -->
+            <div class="floating-buttons">
+                <button class="float-btn hidden" id="scroll-top-btn">
+                    <i class="fas fa-chevron-up"></i>
+                </button>
+                <button class="float-btn help-btn" id="help-btn">
+                    <i class="fas fa-headset"></i>
+                </button>
+            </div>
+
+            <!-- FOOTER -->
+            <footer class="footer">
+                <div class="footer-top">
+                    <div class="footer-column">
+                        <h3 class="footer-title" id="footer-info-title">Travel information</h3>
+                        <ul class="footer-links">
+                            <li><a href="#" id="footer-link1">Hotel Index</a></li>
+                            <li><a href="#" id="footer-link2">Ticket Index</a></li>
+                            <li><a href="#" id="footer-link3">Index of tourism</a></li>
+                            <li><a href="#" id="footer-link4">Corporate Travel Index</a></li>
+                            <li><a href="#" id="footer-link5">Raiders Index</a></li>
+                            <li><a href="#" id="footer-link6">Website navigation</a></li>
+                            <li><a href="#" id="footer-link7">Cruise Index</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3 class="footer-title" id="footer-partner-title">Joining the Partnership</h3>
+                        <ul class="footer-links">
+                            <li><a href="#" id="footer-link8">Distribution Alliance</a></li>
+                            <li><a href="#" id="footer-link9">Insurance agent</a></li>
+                            <li><a href="#" id="footer-link10">Hotel Joining</a></li>
+                            <li><a href="#" id="footer-link11">More collaborations</a></li>
+                            <li><a href="#" id="footer-link12">Friendly Links</a></li>
+                            <li><a href="#" id="footer-link13">Corporate Gift Card Purchase</a></li>
+                            <li><a href="#" id="footer-link14">Agents of cooperation</a></li>
+                            <li><a href="#" id="footer-link15">Destination and Scenic Area Cooperation</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3 class="footer-title" id="footer-about-title">About Ctrip</h3>
+                        <ul class="footer-links">
+                            <li><a href="#" id="footer-link16">About Ctrip</a></li>
+                            <li><a href="#" id="footer-link17">Contact Us</a></li>
+                            <li><a href="#" id="footer-link18">User Agreement</a></li>
+                            <li><a href="#" id="footer-link19">Business license</a></li>
+                            <li><a href="#" id="footer-link20">Ctrip Content Center</a></li>
+                            <li><a href="#" id="footer-link21">Trip.com Group</a></li>
+                            <li><a href="#" id="footer-link22">Ctrip Hotspot</a></li>
+                            <li><a href="#" id="footer-link23">Accenture to Excellence</a></li>
+                            <li><a href="#" id="footer-link24">Privacy Policy</a></li>
+                            <li><a href="#" id="footer-link25">Security Center</a></li>
+                            <li><a href="#" id="footer-link26">Intellectual property rights</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3 class="footer-title" id="footer-contact-title">Contact Us</h3>
+                        <div class="footer-contact">
+                            <p id="contact-line1">Within the country 95010</p>
+                            <p id="contact-line2">or 400-830-6666</p>
+                            <p id="contact-line3">Hong Kong, China: +852-3008-3295</p>
+                            <p id="contact-line4">Macao, China: +86-21 3406-4888</p>
+                            <p id="contact-line5">Taiwan, Taiwan: +86-21 3406-4888</p>
+                            <p id="contact-line6">Other countries and regions: +86-21 3406-4888</p>
+                            <div style="text-align:left; margin-top:15px; display:flex; align-items:center; justify-content:flex-start;">
+                                <div style="width:100px; height:100px; background:#ddd; flex:none; margin-right:15px;"></div>
+                                <p style="margin:0; padding:0;" id="app-download-text">Download Kimberley App</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-middle">
+                    <p id="copyright-text">Copyright © 1999–2025, ctrip.com. All rights reserved. | ICP certificate: Shanghai B2-20050130 | Shanghai ICP No. 08023586-3 | Netinfographic: 310105117481904230015</p>
+                    <p id="license-text">
+                        <span style="white-space:nowrap;"><i class="fas fa-star"></i> Shanghai Public Network No. 31010502002731</span>
+                        <span style="white-space:nowrap;">| Internet Drug Information Service Qualification</span>
+                        <span style="white-space:nowrap;">| (Shanghai) Network Equipment Platform Preparation [2022] No. 00001</span>
+                        <span style="white-space:nowrap;">| The net food is No. 1050001.</span>
+                        <span style="white-space:nowrap;">| Travel and Holiday Qualification</span>
+                        <span style="white-space:nowrap;">| Platform Information</span>
+                    </p>
+                    <p id="report-info-text">Illegal and bad information report phone 021-22500848 | National Tourism Complaint Hotline 12345</p>
+                </div>
+                <div class="footer-bottom">
+                    <img src="shanghai_logo.png" alt="Shanghai Logo" class="footer-logo">
+                    <img src="shanghai_logo2.png" alt="Shanghai Logo 2" class="footer-logo">
+                    <img src="security_logo.png" alt="Security Logo" class="footer-logo">
+                    <img src="china_mobile_logo.png" alt="China Mobile" class="footer-logo">
+                    <img src="online_security_badge.png" alt="Online Security" class="footer-logo">
+                    <img src="accessibility_icon.png" alt="Accessibility" class="footer-logo">
+                    <img src="accessibility_icon_2.png" alt="Accessibility 2" class="footer-logo">
+                </div>
+            </footer>
+        </main>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize variables
+            const body = document.body;
+            const themeToggle = document.getElementById('themeToggle');
+            const themeSwitch = document.getElementById('theme-switch');
+            const languageToggleBtn = document.getElementById('language-toggle-btn');
+            const langText = document.getElementById('lang-text');
+            const sidebar = document.getElementById('sidebar');
+            const sidebarToggle = document.getElementById('sidebarToggle');
+            let currentLanguage = localStorage.getItem('language') || 'en';
+            let currentTheme = localStorage.getItem('theme') || 'light';
+
+            // Language translations
+            const translations = {
+                en: {
+                    // Header
+                    'website-name': 'Kimberley',
+                    'search-input': 'Search for anything related to travel',
+                    'nav-login': 'Log in',
+                    'nav-register': 'Register',
+                    'nav-myorders': 'My Orders',
+                    'nav-contact': 'Contact customer service',
+                    'lang-text': 'EN',
+                    
+                    // Orders dropdown
+                    'order-flight': 'Flight tickets and related orders',
+                    'order-hotel': 'Hotel bookings',
+                    'order-travel': 'Travel orders',
+                    'order-train': 'Train ticket orders',
+                    'order-all': 'All orders',
+                    'order-phone': 'Check orders via phone',
+                    
+                    // Contact dropdown
+                    'contact-center': 'Visit Customer Center >',
+                    'contact-domestic': 'Domestic: 95010 / 400-830-6666',
+                    'contact-hk': 'HK: +852-3008-3295',
+                    'contact-macao': 'Macao: +86-21 3406-4888',
+                    'contact-taiwan': 'Taiwan: +86-21 3406-4888',
+                    'contact-other': 'Other regions: +86-21 3406-4888',
+                    
+                    // Sidebar
+                    'menu-hotel': 'Hotel',
+                    'sub-domestic-hotels': 'Domestic hotels',
+                    'sub-overseas-hotels': 'Overseas Hotels',
+                    'hover-hotel': 'Hotel',
+                    
+                    'menu-airfare': 'Airfare',
+                    'sub-domestic-intl': 'Domestic/International,Hong Kong,Macao and Taiwan',
+                    'sub-discounted-airfares': 'Discounted airfares',
+                    'sub-flight-status': 'Flight status',
+                    'sub-check-in': 'Check-in and seat selection',
+                    'sub-refund': 'Refund and rescheduling',
+                    'sub-reimbursement': 'Reimbursement vouchers',
+                    'sub-airport-guide': 'Airport Guide',
+                    'sub-custom-charter': 'Customized charter flights',
+                    'hover-airfare': 'Airfare',
+                    
+                    'menu-train': 'Train tickets',
+                    'sub-domestic-train': 'Domestic train tickets',
+                    'sub-intl-train': 'International/Hong Kong,Macao and Taiwan',
+                    'hover-train': 'Train tickets',
+                    
+                    'menu-travel': 'Travel',
+                    'sub-travel-home': 'Tourism Homepage',
+                    'sub-group-tour': 'Group tour',
+                    'sub-private-tour': 'Private tour',
+                    'sub-independent': 'Independent travel',
+                    'sub-cruise': 'Cruise ship',
+                    'sub-day-trip': 'Day trip',
+                    'sub-custom-travel': 'Customized travel',
+                    'sub-local-tours': 'Local tours',
+                    'sub-high-end': 'High-end travel',
+                    'sub-theme-tour': 'Theme Tour',
+                    'sub-study': 'Study Abroad',
+                    'sub-visa': 'Visa',
+                    'sub-insurance': 'Insurance',
+                    'sub-mice': 'Corporate MICE',
+                    'sub-destination': 'Destination',
+                    'hover-travel': 'Travel',
+                    
+                    'menu-tickets': 'Tickets & Events',
+                    'hover-tickets': 'Tickets & Events',
+                    
+                    'menu-busboat': 'Bus and boat tickets',
+                    'sub-bus': 'Bus ticket',
+                    'sub-boat': 'Boat ticket',
+                    'hover-busboat': 'Bus and boat tickets',
+                    
+                    'menu-car': 'Car',
+                    'sub-domestic-car': 'Domestic car rental',
+                    'sub-overseas-car': 'Overseas car rental',
+                    'sub-airport-pickup': 'Airport pick-up and drop-off station',
+                    'sub-daily-car': 'Daily car rental',
+                    'hover-car': 'Car',
+                    
+                    // Main content
+                    'hero-title': 'hotel.',
+                    'search-destination-text': 'destination',
+                    'search-date-text': 'November 6 (Thursday) - November 7 (Friday)',
+                    'search-nights-text': '1 night',
+                    'search-guests-text': '1 room, 2 adults, 0 children',
+                    'search-keywords-text': 'Location/Brand/Hot...',
+                    'search-button-text': 'search',
+                    
+                    'guarantee1-title': 'Stay guarantee',
+                    'guarantee1-desc': 'Guaranteed compensation for those without a home',
+                    'guarantee2-title': 'Professional customer service',
+                    'guarantee2-desc': 'Customer service is available 24/7',
+                    'guarantee3-title': 'Emergency support',
+                    'guarantee3-desc': 'Emergency Assistance',
+                    
+                    'recommendations-title': 'Hotel Recommendations',
+                    'city-singapore': 'Singapore',
+                    'city-phuket': 'Phuket',
+                    'city-tokyo': 'Tokyo',
+                    'city-bangkok': 'Bangkok',
+                    'city-osaka': 'Osaka',
+                    
+                    'hotel1-name': 'Singapore Edition Hotel ⭐⭐⭐⭐⭐',
+                    'hotel1-location': 'Near Elon, Orchard, and Orchard Road area',
+                    'hotel1-price': 'No price available',
+                    
+                    'hotel2-name': 'Holiday Inn Express Singapore Orchard Road ⭐⭐⭐⭐⭐',
+                    'hotel2-location': 'Near BOSS (Takashimaya Department Store) - Orchard Road area',
+                    'hotel2-price': 'No price available',
+                    
+                    'hotel3-name': 'Singapore St. Dande Hotel ⭐⭐⭐⭐⭐',
+                    'hotel3-location': 'Near Orchard MRT station, Orchard Road area',
+                    'hotel3-price': 'No price available',
+                    
+                    'hotel4-name': 'A Hotel Chinatown, Newly Renovated ⭐⭐⭐⭐',
+                    'hotel4-location': 'Near Clarke Quay/Chinatown area',
+                    'hotel4-price': 'No price available',
+                    
+                    'hotel5-name': 'B Hotel Marina Bay ⭐⭐⭐⭐',
+                    'hotel5-location': 'Near Marina Bay Sands, Singapore Flyer',
+                    'hotel5-price': 'No price available',
+                    
+                    'hotel6-name': 'Patong Beach Resort 🌴',
+                    'hotel6-location': 'Near Patong Beach, Karon Area',
+                    'hotel6-price': 'Check Price',
+                    
+                    'hotel7-name': 'Shinjuku Grand Tower 🗼',
+                    'hotel7-location': 'Near Shinjuku Station, Tokyo City Center',
+                    'hotel7-price': 'Check Price',
+                    
+                    'hotel8-name': 'The Peninsula Bangkok 🇹🇭',
+                    'hotel8-location': 'Riverside, near ICONSIAM',
+                    'hotel8-price': 'Check Price',
+                    
+                    'hotel9-name': 'Swissotel Nankai Osaka 🏯',
+                    'hotel9-location': 'Above Nankai Railway Station',
+                    'hotel9-price': 'Check Price',
+                    
+                    'link-group1': 'Top Countries/Regions: Thailand... Korea H... Japan H... Hotels in... America... Vietnam... Australia... France h... Maldives... Italy hotels',
+                    'link-group2': 'Hot cities: Dubai H... Singapor... Phuket... Bali Hotels... Las Veg... Boracay... Kuala Lu... Seoul H... Chiang... Paris hot... London... New Yor...',
+                    'link-group3': 'Category: Popular brands: Hilton H... Sheraton... Super 8... InterCon... Marriott... Kempinski... Ramada... The Wes... Hyatt Re... Sofitel H... Waldorf...',
+                    
+                    'footer-info-title': 'Travel information',
+                    'footer-link1': 'Hotel Index',
+                    'footer-link2': 'Ticket Index',
+                    'footer-link3': 'Index of tourism',
+                    'footer-link4': 'Corporate Travel Index',
+                    'footer-link5': 'Raiders Index',
+                    'footer-link6': 'Website navigation',
+                    'footer-link7': 'Cruise Index',
+                    
+                    'footer-partner-title': 'Joining the Partnership',
+                    'footer-link8': 'Distribution Alliance',
+                    'footer-link9': 'Insurance agent',
+                    'footer-link10': 'Hotel Joining',
+                    'footer-link11': 'More collaborations',
+                    'footer-link12': 'Friendly Links',
+                    'footer-link13': 'Corporate Gift Card Purchase',
+                    'footer-link14': 'Agents of cooperation',
+                    'footer-link15': 'Destination and Scenic Area Cooperation',
+                    
+                    'footer-about-title': 'About Ctrip',
+                    'footer-link16': 'About Ctrip',
+                    'footer-link17': 'Contact Us',
+                    'footer-link18': 'User Agreement',
+                    'footer-link19': 'Business license',
+                    'footer-link20': 'Ctrip Content Center',
+                    'footer-link21': 'Trip.com Group',
+                    'footer-link22': 'Ctrip Hotspot',
+                    'footer-link23': 'Accenture to Excellence',
+                    'footer-link24': 'Privacy Policy',
+                    'footer-link25': 'Security Center',
+                    'footer-link26': 'Intellectual property rights',
+                    
+                    'footer-contact-title': 'Contact Us',
+                    'contact-line1': 'Within the country 95010',
+                    'contact-line2': 'or 400-830-6666',
+                    'contact-line3': 'Hong Kong, China: +852-3008-3295',
+                    'contact-line4': 'Macao, China: +86-21 3406-4888',
+                    'contact-line5': 'Taiwan, Taiwan: +86-21 3406-4888',
+                    'contact-line6': 'Other countries and regions: +86-21 3406-4888',
+                    'app-download-text': 'Download Kimberley App',
+                    
+                    'copyright-text': 'Copyright © 1999–2025, ctrip.com. All rights reserved. | ICP certificate: Shanghai B2-20050130 | Shanghai ICP No. 08023586-3 | Netinfographic: 310105117481904230015',
+                    'report-info-text': 'Illegal and bad information report phone 021-22500848 | National Tourism Complaint Hotline 12345'
+                },
+                zh: {
+                    // Header
+                    'website-name': '金伯利',
+                    'search-input': '搜索任何与旅行相关的内容',
+                    'nav-login': '登录',
+                    'nav-register': '注册',
+                    'nav-myorders': '我的订单',
+                    'nav-contact': '联系客服',
+                    'lang-text': '中文',
+                    
+                    // Orders dropdown
+                    'order-flight': '机票及相关订单',
+                    'order-hotel': '酒店预订',
+                    'order-travel': '旅游订单',
+                    'order-train': '火车票订单',
+                    'order-all': '所有订单',
+                    'order-phone': '通过手机查看订单',
+                    
+                    // Contact dropdown
+                    'contact-center': '访问客户中心 >',
+                    'contact-domestic': '国内: 95010 / 400-830-6666',
+                    'contact-hk': '香港: +852-3008-3295',
+                    'contact-macao': '澳门: +86-21 3406-4888',
+                    'contact-taiwan': '台湾: +86-21 3406-4888',
+                    'contact-other': '其他地区: +86-21 3406-4888',
+                    
+                    // Sidebar
+                    'menu-hotel': '酒店',
+                    'sub-domestic-hotels': '国内酒店',
+                    'sub-overseas-hotels': '海外酒店',
+                    'hover-hotel': '酒店',
+                    
+                    'menu-airfare': '机票',
+                    'sub-domestic-intl': '国内/国际,香港,澳门,台湾',
+                    'sub-discounted-airfares': '特价机票',
+                    'sub-flight-status': '航班状态',
+                    'sub-check-in': '值机和选座',
+                    'sub-refund': '退款和改签',
+                    'sub-reimbursement': '报销凭证',
+                    'sub-airport-guide': '机场指南',
+                    'sub-custom-charter': '定制包机',
+                    'hover-airfare': '机票',
+                    
+                    'menu-train': '火车票',
+                    'sub-domestic-train': '国内火车票',
+                    'sub-intl-train': '国际/香港,澳门,台湾',
+                    'hover-train': '火车票',
+                    
+                    'menu-travel': '旅游',
+                    'sub-travel-home': '旅游首页',
+                    'sub-group-tour': '跟团游',
+                    'sub-private-tour': '私家团',
+                    'sub-independent': '自由行',
+                    'sub-cruise': '邮轮',
+                    'sub-day-trip': '一日游',
+                    'sub-custom-travel': '定制旅游',
+                    'sub-local-tours': '当地游',
+                    'sub-high-end': '高端旅游',
+                    'sub-theme-tour': '主题游',
+                    'sub-study': '游学',
+                    'sub-visa': '签证',
+                    'sub-insurance': '保险',
+                    'sub-mice': '企业会奖',
+                    'sub-destination': '目的地',
+                    'hover-travel': '旅游',
+                    
+                    'menu-tickets': '门票·活动',
+                    'hover-tickets': '门票·活动',
+                    
+                    'menu-busboat': '汽车船票',
+                    'sub-bus': '汽车票',
+                    'sub-boat': '船票',
+                    'hover-busboat': '汽车船票',
+                    
+                    'menu-car': '用车',
+                    'sub-domestic-car': '国内租车',
+                    'sub-overseas-car': '海外租车',
+                    'sub-airport-pickup': '机场接送站',
+                    'sub-daily-car': '日租车',
+                    'hover-car': '用车',
+                    
+                    // Main content
+                    'hero-title': '酒店.',
+                    'search-destination-text': '目的地',
+                    'search-date-text': '11月6日(週四) - 11月7日(周五)',
+                    'search-nights-text': '1 晚',
+                    'search-guests-text': '1 间房, 2 成人, 0 儿童',
+                    'search-keywords-text': '位置/品牌/热门...',
+                    'search-button-text': '搜索',
+                    
+                    'guarantee1-title': '住宿保障',
+                    'guarantee1-desc': '无房保障，承诺赔付',
+                    'guarantee2-title': '专业客服',
+                    'guarantee2-desc': '客服24小时在线',
+                    'guarantee3-title': '紧急支持',
+                    'guarantee3-desc': '紧急援助',
+                    
+                    'recommendations-title': '酒店推荐',
+                    'city-singapore': '新加坡',
+                    'city-phuket': '普吉岛',
+                    'city-tokyo': '东京',
+                    'city-bangkok': '曼谷',
+                    'city-osaka': '大阪',
+                    
+                    'hotel1-name': '新加坡艾迪逊酒店 ⭐⭐⭐⭐⭐',
+                    'hotel1-location': '近爱隆，乌节路区域',
+                    'hotel1-price': '暂无价格',
+                    
+                    'hotel2-name': '新加坡乌节路智选假日酒店 ⭐⭐⭐⭐⭐',
+                    'hotel2-location': '近高岛屋百货 - 乌节路区域',
+                    'hotel2-price': '暂无价格',
+                    
+                    'hotel3-name': '新加坡圣丹德酒店 ⭐⭐⭐⭐⭐',
+                    'hotel3-location': '近乌节地铁站，乌节路区域',
+                    'hotel3-price': '暂无价格',
+                    
+                    'hotel4-name': '唐人街酒店，新装修 ⭐⭐⭐⭐',
+                    'hotel4-location': '近克拉码头/唐人街区域',
+                    'hotel4-price': '暂无价格',
+                    
+                    'hotel5-name': 'B酒店滨海湾 ⭐⭐⭐⭐',
+                    'hotel5-location': '近滨海湾金沙，新加坡摩天轮',
+                    'hotel5-price': '暂无价格',
+                    
+                    'hotel6-name': '芭东海滩度假村 🌴',
+                    'hotel6-location': '近芭东海滩，卡伦区域',
+                    'hotel6-price': '查看价格',
+                    
+                    'hotel7-name': '新宿格蘭塔 🗼',
+                    'hotel7-location': '近新宿站，东京市中心',
+                    'hotel7-price': '查看价格',
+                    
+                    'hotel8-name': '曼谷半岛酒店 🇹🇭',
+                    'hotel8-location': '河畔，近ICONSIAM',
+                    'hotel8-price': '查看价格',
+                    
+                    'hotel9-name': '大阪南海瑞士酒店 🏯',
+                    'hotel9-location': '南海电铁车站上方',
+                    'hotel9-price': '查看价格',
+                    
+                    'link-group1': '热门国家/地区：泰国酒店... 韩国酒店... 日本酒店... 美国酒店... 越南酒店... 澳大利亚酒店... 法国酒店... 马尔代夫酒店... 意大利酒店',
+                    'link-group2': '热门城市：迪拜酒店... 新加坡酒店... 普吉岛酒店... 巴厘岛酒店... 拉斯维加斯... 长滩岛... 吉隆坡... 首尔酒店... 清迈... 巴黎酒店... 伦敦... 纽约...',
+                    'link-group3': '类别：热门品牌：希尔顿酒店... 喜来登... 速8... 洲际... 万豪... 凯宾斯基... 华美达... 威斯汀... 凯悦... 索菲特... 华尔道夫...',
+                    
+                    'footer-info-title': '旅行信息',
+                    'footer-link1': '酒店指数',
+                    'footer-link2': '机票指数',
+                    'footer-link3': '旅游指数',
+                    'footer-link4': '企业差旅指数',
+                    'footer-link5': '攻略指数',
+                    'footer-link6': '网站导航',
+                    'footer-link7': '邮轮指数',
+                    
+                    'footer-partner-title': '加盟合作',
+                    'footer-link8': '分销联盟',
+                    'footer-link9': '保险代理',
+                    'footer-link10': '酒店加盟',
+                    'footer-link11': '更多合作',
+                    'footer-link12': '友情链接',
+                    'footer-link13': '企业礼品卡采购',
+                    'footer-link14': '代理商合作',
+                    'footer-link15': '目的地及景区合作',
+                    
+                    'footer-about-title': '关于金伯利',
+                    'footer-link16': '关于金伯利',
+                    'footer-link17': '联系我们',
+                    'footer-link18': '用户协议',
+                    'footer-link19': '营业执照',
+                    'footer-link20': '金伯利内容中心',
+                    'footer-link21': '携程集团',
+                    'footer-link22': '金伯利热点',
+                    'footer-link23': '追求卓越承诺',
+                    'footer-link24': '隐私政策',
+                    'footer-link25': '安全中心',
+                    'footer-link26': '知识产权',
+                    
+                    'footer-contact-title': '联系方式',
+                    'contact-line1': '国内 95010',
+                    'contact-line2': '或 400-830-6666',
+                    'contact-line3': '中国香港: +852-3008-3295',
+                    'contact-line4': '中国澳门: +86-21 3406-4888',
+                    'contact-line5': '中国台湾: +86-21 3406-4888',
+                    'contact-line6': '其他国家及地区: +86-21 3406-4888',
+                    'app-download-text': '下载金伯利App',
+                    
+                    'copyright-text': '版权所有 © 1999–2025, ctrip.com。保留所有权利。 | ICP证书: 上海B2-20050130 | 上海ICP备08023586号-3 | 网络备案: 310105117481904230015',
+                    'report-info-text': '违法和不良信息举报电话 021-22500848 | 全国旅游投诉热线 12345'
+                }
+            };
+
+            // Initialize theme
+            function loadTheme() {
+                if (currentTheme === 'dark') {
+                    body.classList.add('dark-mode');
+                    themeSwitch.checked = true;
+                } else {
+                    body.classList.remove('dark-mode');
+                    themeSwitch.checked = false;
+                }
+            }
+
+            // Toggle theme
+            function toggleTheme() {
+                themeSwitch.checked = !themeSwitch.checked;
+                body.classList.toggle('dark-mode');
+                const isDark = body.classList.contains('dark-mode');
+                currentTheme = isDark ? 'dark' : 'light';
+                localStorage.setItem('theme', currentTheme);
+            }
+
+            // Initialize language
+            function loadLanguage() {
+                const savedLang = localStorage.getItem('language');
+                if (savedLang) {
+                    currentLanguage = savedLang;
+                    applyLanguage(currentLanguage);
+                }
+            }
+
+            // Apply language translations
+            function applyLanguage(lang) {
+                const t = translations[lang];
+                langText.textContent = t['lang-text'];
+                
+                // Update all elements with translations
+                Object.keys(t).forEach(key => {
+                    const element = document.getElementById(key);
+                    if (element) {
+                        if (element.tagName === 'INPUT' || element.tagName === 'SELECT') {
+                            if (key === 'search-input') {
+                                element.placeholder = t[key];
+                            }
+                        } else if (element.tagName === 'SPAN' || element.tagName === 'A' || element.tagName === 'P' || element.tagName === 'H1' || element.tagName === 'H2' || element.tagName === 'H3' || element.tagName === 'H4' || element.tagName === 'BUTTON') {
+                            if (element.innerHTML && (key.includes('license-text') || key.includes('report-info-text'))) {
+                                element.innerHTML = t[key];
+                            } else {
+                                element.textContent = t[key];
+                            }
+                        } else {
+                            element.textContent = t[key];
+                        }
+                    }
+                });
+            }
+
+            // Toggle language
+            function toggleLanguage() {
+                currentLanguage = currentLanguage === 'en' ? 'zh' : 'en';
+                localStorage.setItem('language', currentLanguage);
+                applyLanguage(currentLanguage);
+            }
+
+            // Sidebar toggle
+            sidebarToggle.addEventListener('click', () => {
+                sidebar.classList.toggle('expanded');
+            });
+
+            // Menu items
+            const menuItems = document.querySelectorAll('.sidebar .menu-item');
+            menuItems.forEach((item) => {
+                item.addEventListener('click', (e) => {
+                    if (!e.target.closest('a')) return;
+                    menuItems.forEach((i) => i.classList.remove('active'));
+                    item.classList.add('active');
+                });
+            });
+
+            // City tabs
+            const tabs = document.querySelectorAll('.city-tab');
+            const hotelCards = document.querySelectorAll('.hotel-card-rec');
+
+            function showCity(city) {
+                hotelCards.forEach(card => {
+                    if (card.dataset.city === city) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            }
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    tabs.forEach(t => {
+                        t.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    showCity(this.dataset.city);
+                });
+            });
+
+            // Search button
+            const searchBtn = document.getElementById('search-button');
+            if (searchBtn) {
+                searchBtn.addEventListener('click', () => {
+                    alert('Searching for hotels...');
+                });
+            }
+
+            // Scroll to top button
+            const scrollTopBtn = document.getElementById('scroll-top-btn');
+            if (scrollTopBtn) {
+                scrollTopBtn.addEventListener('click', () => {
+                    window.scrollTo({top: 0, behavior: 'smooth'});
+                });
+
+                window.addEventListener('scroll', () => {
+                    if (window.scrollY > 300) {
+                        scrollTopBtn.classList.remove('hidden');
+                    } else {
+                        scrollTopBtn.classList.add('hidden');
+                    }
+                });
+            }
+
+            // Help button
+            const helpBtn = document.getElementById('help-btn');
+            if (helpBtn) {
+                helpBtn.addEventListener('click', () => {
+                    alert('Customer service is available 24/7. Call: 95010');
+                });
+            }
+
+            // Dropdown menus
+            const dropdowns = document.querySelectorAll('.dropdown-container');
+            dropdowns.forEach(dropdown => {
+                dropdown.addEventListener('mouseenter', () => {
+                    dropdown.querySelector('.dropdown-menu').style.display = 'block';
+                });
+                
+                dropdown.addEventListener('mouseleave', () => {
+                    dropdown.querySelector('.dropdown-menu').style.display = 'none';
+                });
+            });
+
+            // Event listeners for theme toggle
+            themeSwitch.addEventListener('change', toggleTheme);
+            
+            const themeSwitchLabel = document.querySelector('.theme-switch-label');
+            themeSwitchLabel.addEventListener('click', (e) => {
+                e.preventDefault();
+                toggleTheme();
+            });
+
+            // Language toggle
+            languageToggleBtn.addEventListener('click', toggleLanguage);
+
+            // Initialize
+            loadTheme();
+            loadLanguage();
+            showCity('Singapore');
+
+            // Add keyboard shortcuts
+            document.addEventListener('keydown', (e) => {
+                if (e.altKey && e.key === 'l') {
+                    toggleLanguage();
+                }
+                if (e.altKey && e.key === 't') {
+                    toggleTheme();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

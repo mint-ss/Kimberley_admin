@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kimberley Travel & Tour | Home</title>
+    <link rel="icon" type="image/png" href="img/kimberley.jpg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+</head>
+
+<body>
+
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar collapsed" id="sidebar">
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <nav>
+                <ul>
+                    <li class="menu-item active" data-menu="hotel">
+                        <a href="#">
+                            <i class="fa-solid fa-hotel"></i>
+                            <span class="text" id="menu-hotel">Hotel</span>
+                        </a>
+                        <ul class="sub-menu">
+                            <li><a href="Domestichotel.html" id="sub-domestic-hotels">Domestic hotels</a></li>
+                            <li><a href="Overseashote.html" id="sub-overseas-hotels">Overseas Hotels</a></li>
+                        </ul>
+                        <div class="hover-description" id="hover-hotel">Hotel</div>
+                    </li>
+
+                    <li class="menu-item" data-menu="flight">
+                        <a href="#">
+                            <i class="fa-solid fa-plane"></i>
+                            <span class="text" id="menu-airfare">Airfare</span>
+                        </a>
+                        <ul class="sub-menu">
+                            <li><a href="#" id="sub-domestic-intl">Domestic/International,Hong Kong,Macao and Taiwan</a></li>
+                            <li><a href="#" id="sub-discounted-airfares">Discounted airfares</a></li>
+                            <li><a href="#" id="sub-flight-status">Flight status</a></li>
+                            <li><a href="#" id="sub-check-in">Check-in and seat selection</a></li>
+                            <li><a href="#" id="sub-refund">Refund and rescheduling</a></li>
+                            <li><a href="#" id="sub-reimbursement">Reimbursement vouchers</a></li>
+                            <li><a href="#" id="sub-airport-guide">Airport Guide</a></li>
+                            <li><a href="#" id="sub-custom-charter">Customized charter flights</a></li>
+                        </ul>
+                        <div class="hover-description" id="hover-airfare">Airfare</div>
+                    </li>
+
+                    <li class="menu-item" data-menu="train">
+                        <a href="#">
+                            <i class="fa-solid fa-train"></i>
+                            <span class="text" id="menu-train">Train tickets</span>
+                        </a>
+                        <ul class="sub-menu">
+                            <li><a href="#" id="sub-domestic-train">Domestic train tickets</a></li>
+                            <li><a href="#" id="sub-intl-train">International/Hong Kong,Macao and Taiwan</a></li>
+                        </ul>
+                        <div class="hover-description" id="hover-train">Train tickets</div>
+                    </li>
+
+                    <li class="menu-item" data-menu="travels">
+                        <a href="#">
+                            <i class="fa-solid fa-flag"></i>
+                            <span class="text" id="menu-travel">Travel</span>
+                        </a>
+                        <ul class="sub-menu">
+                            <li><a href="#" id="sub-travel-home">Tourism Homepage</a></li>
+                            <li><a href="#" id="sub-group-tour">Group tour</a></li>
+                            <li><a href="#" id="sub-private-tour">Private tour</a></li>
+                            <li><a href="#" id="sub-independent">Independent travel</a></li>
+                            <li><a href="#" id="sub-cruise">Cruise ship</a></li>
+                            <li><a href="#" id="sub-day-trip">Day trip</a></li>
+                            <li><a href="#" id="sub-custom-travel">Customized travel</a></li>
+                            <li><a href="#" id="sub-local-tours">Local tours</a></li>
+                            <li><a href="#" id="sub-high-end">High-end travel</a></li>
+                            <li><a href="#" id="sub-theme-tour">Theme Tour</a></li>
+                            <li><a href="#" id="sub-study">Study Abroad</a></li>
+                            <li><a href="#" id="sub-visa">Visa</a></li>
+                            <li><a href="#" id="sub-insurance">Insurance</a></li>
+                            <li><a href="#" id="sub-mice">Corporate MICE</a></li>
+                            <li><a href="#" id="sub-destination">Destination</a></li>
+                        </ul>
+                        <div class="hover-description" id="hover-travel">Travel</div>
+                    </li>
+
+                    <li class="menu-item" data-menu="tickets">
+                        <a href="#">
+                            <i class="fa-solid fa-ticket"></i>
+                            <span class="text" id="menu-tickets">Tickets & Events</span>
+                        </a>
+                        <ul class="sub-menu">
+                            <li><a href="#">Sub-menu Item X</a></li>
+                            <li><a href="#">Sub-menu Item Y</a></li>
+                        </ul>
+                        <div class="hover-description" id="hover-tickets">Tickets & Events</div>
+                    </li>
+
+                    <li class="menu-item" data-menu="Bus&Boat">
+                        <a href="#">
+                            <i class="fa-solid fa-bus"></i>
+                            <span class="text" id="menu-busboat">Bus and boat tickets</span>
+                        </a>
+                        <ul class="sub-menu">
+                            <li><a href="#" id="sub-bus">Bus ticket</a></li>
+                            <li><a href="#" id="sub-boat">Boat ticket</a></li>
+                        </ul>
+                        <div class="hover-description" id="hover-busboat">Bus and boat tickets</div>
+                    </li>
+
+                    <li class="menu-item" data-menu="Car">
+                        <a href="#">
+                            <i class="fa-solid fa-car"></i>
+                            <span class="text" id="menu-car">Car</span>
+                        </a>
+                        <ul class="sub-menu">
+                            <li><a href="#" id="sub-domestic-car">Domestic car rental</a></li>
+                            <li><a href="#" id="sub-overseas-car">Overseas car rental</a></li>
+                            <li><a href="#" id="sub-airport-pickup">Airport pick-up and drop-off station</a></li>
+                            <li><a href="#" id="sub-daily-car">Daily car rental</a></li>
+                        </ul>
+                        <div class="hover-description" id="hover-car">Car</div>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="main-header">
+                <div class="header-content">
+                    <div class="logo-section">
+                        <img class="logo" src="img/kimberley.jpg" alt="Kimberley Logo">
+                        <span class="website-name" id="website-name">Kimberley</span>
+                    </div>
+
+                    <div class="search-bar">
+                        <input type="text" id="search-input" placeholder="Search for anything related to travel">
+                        <button type="button"><i class="fa-solid fa-magnifying-glass"></i></button>
+                    </div>
+
+                    <nav class="header-nav">
+                        <a href="#" id="nav-login">Log in</a><span>|</span>
+                        <a href="#" id="nav-register">Register</a><span>|</span>
+
+                        <div class="dropdown-container" id="myOrdersDropdown">
+                            <a href="#" class="dropdown-toggle" id="nav-myorders">My Orders <i class="fa-solid fa-caret-down"></i></a>
+                            <div class="dropdown-menu order-dropdown-menu">
+                                <a href="#" id="order-flight"><i class="fa-solid fa-plane"></i> Flight tickets and related orders</a>
+                                <a href="#" id="order-hotel"><i class="fa-solid fa-hotel"></i> Hotel bookings</a>
+                                <a href="#" id="order-travel"><i class="fa-solid fa-map-location-dot"></i> Travel orders</a>
+                                <a href="#" id="order-train"><i class="fa-solid fa-train"></i> Train ticket orders</a>
+                                <a href="#" id="order-all"><i class="fa-solid fa-list-ul"></i> All orders</a>
+                                <hr>
+                                <a href="#" id="order-phone"><i class="fa-solid fa-mobile-screen-button"></i> Check orders via phone</a>
+                            </div>
+                        </div>
+
+                        <span>|</span>
+
+                        <div class="dropdown-container" id="contactCustomerServiceDropdown">
+                            <a href="#" class="dropdown-toggle" id="nav-contact">Contact customer service <i class="fa-solid fa-caret-down"></i></a>
+                            <div class="dropdown-menu contact-dropdown-menu">
+                                <a href="#" class="customer-center" id="contact-center">Visit Customer Center ></a>
+                                <hr>
+                                <p id="contact-domestic">Domestic: 95010 / 400-830-6666</p>
+                                <p id="contact-hk">HK: +852-3008-3295</p>
+                                <p id="contact-macao">Macao: +86-21 3406-4888</p>
+                                <p id="contact-taiwan">Taiwan: +86-21 3406-4888</p>
+                                <p id="contact-other">Other regions: +86-21 3406-4888</p>
+                            </div>
+                        </div>
+
+                        <a href="#" class="icon-link"><i class="fa-solid fa-phone"></i></a>
+                        <a href="#" class="icon-link"><i class="fa-solid fa-heart"></i></a>
+                        
+                        
+                        <div class="language-toggle" id="language-toggle">
+                            <button class="language-switch" id="language-switch">
+                                <span class="lang-text" id="lang-text">EN</span>
+                                <i class="fa-solid fa-globe"></i>
+                            </button>
+                        </div>
+
+                        <div class="theme-toggle" id="theme-toggle">
+                            <input type="checkbox" id="theme-switch" class="theme-switch-checkbox">
+                            <label for="theme-switch" class="theme-switch-label">
+                                <span class="theme-switch-inner"></span>
+                                <span class="theme-switch-slider"></span>
+                            </label>
+                        </div>
+                    </nav>
+                </div>
+            </header>
+
+           
+        </main>
+    </div>
+
+    <script src="script.js">    </script>
+</body>
+
+</html>
